@@ -1,12 +1,45 @@
 
 import { useState } from "react";
-import { useFetch, useCreate, useUpdate, useDelete } from "./hooks";
+import useCreate from "./hooks/useCreate";
+import useUpdate from "./hooks/useUpdate";
+import useDelete from "./hooks/useDelete";
 
 function TaskManager() {
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState("low");
-
-  const { data: tasks = [], isLoading } = useFetch(
+const mockTasks = [
+  {
+    id: 1,
+    title: "Complete KPMG assessment preparation",
+    status: "pending",
+    priority: "high"
+  },
+  {
+    id: 2,
+    title: "Review Node.js CRUD operations",
+    status: "completed",
+    priority: "high"
+  },
+  {
+    id: 3,
+    title: "Build SHELF HR dashboard",
+    status: "pending",
+    priority: "medium"
+  },
+  {
+    id: 4,
+    title: "Review SQL queries",
+    status: "completed",
+    priority: "low"
+  },
+  {
+    id: 5,
+    title: "Implement task management API",
+    status: "pending",
+    priority: "medium"
+  }
+];
+  const { data: tasks = mockTasks, isLoading } = useFetch(
     ["tasks"],
     "/tasks"
   );
