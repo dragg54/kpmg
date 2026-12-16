@@ -16,25 +16,25 @@ const mockTasks = [
   },
   {
     id: 2,
-    title: "Review Node.js CRUD operations",
+    title: "Review Audit",
     status: "completed",
     priority: "high"
   },
   {
     id: 3,
-    title: "Build SHELF HR dashboard",
+    title: "Build KPMG Dashboard",
     status: "pending",
     priority: "medium"
   },
   {
     id: 4,
-    title: "Review SQL queries",
+    title: "Review Meeting",
     status: "completed",
     priority: "low"
   },
   {
     id: 5,
-    title: "Implement task management API",
+    title: "Meet Client",
     status: "pending",
     priority: "medium"
   }
