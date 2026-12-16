@@ -1,43 +1,50 @@
 
 import { useState } from "react";
+import { useFetch, useCreate, useUpdate, useDelete } from "./hooks";
 
 function TaskManager() {
-  const [tasks, setTasks] = useState([
-    { id: 1, title: "KPMG Office", status: "pending", priority: "high" },
-    { id: 2, title: "KPMG Office", status: "completed", priority: "medium" }
-  ]);
-
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState("low");
 
-  const addTask = (e) => {
+  const { data: tasks = [], isLoading } = useFetch(
+    ["tasks"],
+    "/tasks"
+  );
+
+  const createTask = useCreate("/tasks", ["tasks"]);
+  const updateTask = useUpdate("/tasks", ["tasks"]);
+  const deleteTask = useDelete("/tasks", ["tasks"]);
+
+  // Create task
+  const addTask = async (e) => {
     e.preventDefault();
 
     if (!title.trim()) return;
 
-    const newTask = {
-      id: Date.now(),
+    await createTask.mutateAsync({
       title,
-      status: "pending",
-      priority
-    };
+      priority,
+      status: "pending"
+    });
 
-    setTasks([...tasks, newTask]);
     setTitle("");
     setPriority("low");
   };
 
-  const completeTask = (id) => {
-    setTasks(tasks.map(task =>
-      task.id === id
-        ? { ...task, status: "completed" }
-        : task
-    ));
+  // Complete task
+  const completeTask = async (id) => {
+    await updateTask.mutateAsync({
+      id,
+      data: { status: "completed" }
+    });
   };
 
-  const deleteTask = (id) => {
-    setTasks(tasks.filter(task => task.id !== id));
+  // Delete task
+  const removeTask = async (id) => {
+    await deleteTask.mutateAsync(id);
   };
+
+  if (isLoading) return <p>Loading tasks...</p>;
 
   return (
     <div>
@@ -60,7 +67,9 @@ function TaskManager() {
           <option value="high">High</option>
         </select>
 
-        <button type="submit">Add Task</button>
+        <button type="submit" disabled={createTask.isPending}>
+          {createTask.isPending ? "Adding..." : "Add Task"}
+        </button>
       </form>
 
       <ul>
@@ -76,7 +85,7 @@ function TaskManager() {
               </button>
             )}
 
-            <button onClick={() => deleteTask(task.id)}>
+            <button onClick={() => removeTask(task.id)}>
               Delete
             </button>
           </li>
